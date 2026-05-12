@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ishlab chiqarish - 30 Dars</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #D2FF28;
+            --dark-bg: #111311;
+            --card-bg: #1B1E1C;
+            --text-white: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            background-color: var(--dark-bg) !important;
+            color: var(--text-white);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+            background-image: radial-gradient(circle at 10% 20%, rgba(210, 255, 40, 0.12) 0%, transparent 60%) !important;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            max-width: 100%;
+            max-height: 100%;
+            aspect-ratio: auto;
+            border: none !important;
+            box-shadow: none !important;
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-shape {
+            display: none !important;
+        }
+
+        .title-wrapper {
+            text-align: center;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 2.6rem !important;
+            color: var(--primary-green) !important;
+            display: inline-block;
+            border-bottom: 2px solid var(--primary-green) !important;
+            padding-bottom: 8px;
+            margin: 0;
+            font-weight: 800;
+        }
+
+        .highlight {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .glass-box {
+            background: var(--card-bg) !important;
+            border: 1px solid rgba(210, 255, 40, 0.12) !important;
+            border-radius: 16px !important;
+            padding: 35px 45px !important;
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: none !important;
+        }
+
+        .main-text {
+            font-size: 1.4rem;
+            line-height: 1.5;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .calc-step {
+            background: #232623 !important;
+            border: none !important;
+            border-left: 3px solid var(--primary-green) !important;
+            padding: 18px 22px !important;
+            margin-bottom: 16px;
+            border-radius: 8px !important;
+            font-size: 1.2rem !important;
+            line-height: 1.5;
+            text-align: left;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .calc-step-title {
+            font-size: 1.25rem;
+            color: var(--primary-green);
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .section-header {
+            font-size: 2.8rem !important;
+            font-weight: 800;
+            text-align: center;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            border: none !important;
+        }
+
+        .topic-subheader {
+            font-size: 2.3rem !important;
+            font-weight: 700;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 10px;
+            font-size: 1.15rem;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px 18px;
+            line-height: 1.4;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        th {
+            background-color: rgba(210, 255, 40, 0.05);
+            color: var(--primary-green);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        td {
+            background-color: transparent;
+            color: #eeeeee;
+        }
+
+        /* Controls overrides */
+        .controls {
+            position: absolute !important;
+            bottom: 30px !important;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .control-btn {
+            background: #0f1310 !important;
+            border: 1.5px solid rgba(210, 255, 40, 0.4) !important;
+            color: var(--primary-green) !important;
+            width: 45px !important;
+            height: 45px !important;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: none !important;
+        }
+
+        .control-btn:hover {
+            border-color: var(--primary-green) !important;
+            background: rgba(210, 255, 40, 0.1) !important;
+        }
+
+        .quote-style {
+            font-size: 1.4rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .slide {
+            padding: 40px !important;
+        }
+
+        .formula-box {
+            background: rgba(210, 255, 40, 0.05);
+            border: 1px solid var(--primary-green);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 20px;
+            color: #fff;
+        }
+    </style>
+    <!-- MathJax for Formula Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+    <div class="slides-container">
+        <!-- Slide 1: Intro -->
+        <div class="slide active" id="slide-1">
+            <div class="section-header">4-BO'LIM: AKTIVLAR HISOBI</div>
+            <div class="section-header" style="font-size: 1.8rem !important; opacity: 0.8; margin-top: -10px;">30-dars
+            </div>
+            <h1 class="topic-subheader" style="line-height: 1.4; margin-top: 30px;">
+                Ishlab chiqarish va Buxgalteriyaning o'rni<br>
+                <span style="color: var(--primary-green);">Spetsifikatsiya va tannarx shakllantirish</span>
+            </h1>
+        </div>
+
+        <!-- Slide 2: Ishlab chiqarish buxgalteriyasi -->
+        <div class="slide" id="slide-2">
+            <div class="title-wrapper">
+                <h2>Ishlab chiqarish buxgalteriyasi</h2>
+            </div>
+            <div class="glass-box">
+                <p class="quote-style">"Ishlab chiqarish buxgalteriyasi — bu korxonaning yuragi hisoblanadi. Unda xomashyoning tayyor mahsulotga aylanish jarayoni <strong class="highlight">raqamlar tilida</strong> ifodalanadi."</p>
+
+                <div class="calc-step" style="border-left-color: #ffcc00 !important;">
+                    <span class="calc-step-title" style="color: #ffcc00;">🎯 Asosiy Maqsad:</span>
+                    Mahsulotni ishlab chiqarishga sarflangan xarajatlarni aniqlash va uning yakuniy <strong>tannarxini hisoblash</strong>.
+                </div>
+
+                <div style="margin-top: 25px;">
+                    <h3 style="color: var(--primary-green); font-size: 1.3rem; margin-bottom: 15px;">🔍 Asosiy vazifalar:</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="calc-step" style="margin-bottom: 0;">📦 Xomashyo harakatini kuzatish</div>
+                        <div class="calc-step" style="margin-bottom: 0;">💵 Ish haqi va ijtimoiy soliqlarni hisobga olish</div>
+                        <div class="calc-step" style="margin-bottom: 0;">📊 Bilvosita xarajatlarni taqsimlash</div>
+                        <div class="calc-step" style="margin-bottom: 0;">🏭 Tayyor mahsulot tannarxini shakllantirish</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Spetsifikatsiya nima? -->
+        <div class="slide" id="slide-3">
+            <div class="title-wrapper">
+                <h2>Spetsifikatsiya — Ishlab chiqarish "retsepti"</h2>
+            </div>
+            <div class="glass-box">
+                <p class="quote-style">"<strong class="highlight">Spetsifikatsiya</strong> — bu bir birlik tayyor mahsulotni ishlab chiqarish uchun zarur bo'lgan xomashyo, materiallar va butlovchi qismlarning me'yoriy ro'yxati."</p>
+
+                <div style="margin-top: 25px;">
+                    <h3 style="color: var(--primary-green); font-size: 1.3rem; margin-bottom: 15px;">🛠 Spetsifikatsiyaning funksiyalari:</h3>
+                    
+                    <div class="calc-step">
+                        <span class="calc-step-title">1. Avtomatlashtirish:</span>
+                        Ombordan xomashyoni avtomatik tarzda hisobdan chiqarish.
+                    </div>
+                    
+                    <div class="calc-step">
+                        <span class="calc-step-title">2. Rejalashtirish:</span>
+                        Rejali tannarxni hisoblash va xarajatlarni bashorat qilish.
+                    </div>
+                    
+                    <div class="calc-step">
+                        <span class="calc-step-title">3. Nazorat va Tahlil:</span>
+                        Xomashyo yetishmovchiligini oldindan aniqlash hamda haqiqiy sarfni me'yor bilan solishtirish (Plan-fakt tahlili).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Sok ishlab chiqarish misol -->
+        <div class="slide" id="slide-4">
+            <div class="title-wrapper">
+                <h2>Misol: Sok ishlab chiqarish spetsifikatsiyasi</h2>
+            </div>
+            <div class="glass-box">
+                <p class="quote-style" style="font-size: 1.2rem; margin-bottom: 15px;">"1 litrli sok (sharbat) ishlab chiqarish uchun eng sodda va tushunarli spetsifikatsiya jadvali:"</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tarkibiy qism</th>
+                            <th>Miqdori</th>
+                            <th>Izoh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Olma konsentrati</td>
+                            <td>150 gr</td>
+                            <td>Asosiy xomashyo</td>
+                        </tr>
+                        <tr>
+                            <td>Tozalangan suv</td>
+                            <td>850 ml</td>
+                            <td>Erituvchi</td>
+                        </tr>
+                        <tr>
+                            <td>Shakar va qo'shimchalar</td>
+                            <td>50 gr</td>
+                            <td>Ta'm beruvchi</td>
+                        </tr>
+                        <tr>
+                            <td>Tetra-pak qutisi</td>
+                            <td>1 dona</td>
+                            <td>Idish (qadoq)</td>
+                        </tr>
+                        <tr>
+                            <td>Plastik qopqoq</td>
+                            <td>1 dona</td>
+                            <td>Yopgich</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <span style="background: rgba(210, 255, 40, 0.15); color: var(--primary-green); padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 1.2rem; border: 1px solid var(--primary-green);">
+                        👨‍🔬 Spetsifikatsiya Texnolog tomonidan amalga oshiriladi.
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Tannarx tarkibi -->
+        <div class="slide" id="slide-5">
+            <div class="title-wrapper">
+                <h2>Mahsulot tannarxi qanday shakllanadi?</h2>
+            </div>
+            <div class="glass-box">
+                <p class="quote-style">"Tannarx asosan <strong class="highlight">ikki turdagi</strong> xarajatlardan tashkil topadi:"</p>
+
+                <div class="calc-step">
+                    <span class="calc-step-title">🎯 To'g'ridan-to'g'ri xarajatlar:</span>
+                    Bevosita mahsulotga tegishli bo'lgan xarajatlar. Misol uchun: <strong>Xomashyo</strong>, <strong>ishlab chiqarish ishchilari maoshi</strong>.
+                </div>
+
+                <div class="calc-step">
+                    <span class="calc-step-title">🔄 Bilvosita (Ustama) xarajatlar:</span>
+                    Bevosita bitta mahsulotga bog'lab bo'lmaydigan, lekin ishlab chiqarish uchun zarur xarajatlar. Misol uchun: Sex rahbarlari oyligi, uskunalarni ta'mirlash, ijara, elektr energiyasi.
+                </div>
+
+                <div class="formula-box">
+                    \[Tannarx = Xomashyo + Ish\:haqi + Ijtimoiy\:soliq + Amortizatsiya + Boshqa\:ustama\:xarajatlar\]
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Darsdan olingan natijalar -->
+        <div class="slide" id="slide-6">
+            <div class="title-wrapper">
+                <h2>Darsdan olingan natijalar</h2>
+            </div>
+            <div class="glass-box">
+                <div class="calc-step">
+                    <span class="calc-step-title">💡 1. Ishlab chiqarish mohiyati:</span>
+                    Ishlab chiqarish buxgalteriyasi korxonaning yuragi bo'lib, xomashyoni tayyor mahsulotga aylanishini hisobga olishi va asosiy maqsad tannarxni to'g'ri hisoblash ekanligini o'rgandik.
+                </div>
+                <div class="calc-step">
+                    <span class="calc-step-title">📋 2. Spetsifikatsiya roli:</span>
+                    Spetsifikatsiya mahsulot ishlab chiqarish "retsepti" ekanini, u orqali sarf-xarajatlarni avtomatlashtirish, nazorat qilish va plan-fakt tahlilini olib borish muhimligini tushundik.
+                </div>
+                <div class="calc-step">
+                    <span class="calc-step-title">💰 3. Tannarx tarkibi:</span>
+                    Tannarx to'g'ridan-to'g'ri (xomashyo va ish haqi) va bilvosita (ustama) xarajatlardan tashkil topishini hamda uni hisoblash formulasini bilib oldik.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Yakun -->
+        <div class="slide" id="slide-7">
+            <h1 style="text-align: center; line-height: 1.3; font-size: 3.5rem; letter-spacing: -1px;">
+                O'SISHDAN<br>
+                <span style="color: var(--primary-green);">TO'XTAMANG!</span>
+                🚀
+            </h1>
+            <p
+                style="font-size: 1.3rem; color: var(--primary-green); margin-top: 25px; opacity: 0.6; text-align: center;">
+                DARS TUGADI</p>
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="controls">
+        <div class="control-btn" onclick="prevSlide()">❮</div>
+        <div class="control-btn" onclick="nextSlide()">❯</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
